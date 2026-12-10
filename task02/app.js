@@ -1,5 +1,7 @@
 require("dotenv").config();
 const express = require("express");
+const path = require('path')
+
 const app = express();
 
 app.use(express.json());
@@ -12,10 +14,14 @@ app.get("/", (req, res) => {
   res.json("My Week 2 API");
 });
 
+app.get("/uu", (req, res) => {
+  res.sendFile(path.join(__dirname, "home", "index.html"));
+});
+
 app.get("/user", (req, res) => {
-   if (profile.length === 0) {
-     return res.status(404).json({ message: "not found" });
-   }
+  if (profile.length === 0) {
+    return res.status(404).json({ message: "not found" });
+  }
   return res.status(200).json(profile);
 });
 
